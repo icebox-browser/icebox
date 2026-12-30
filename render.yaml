@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: icebox-browser
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: ./public
+    headers:
+      - path: /parts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
